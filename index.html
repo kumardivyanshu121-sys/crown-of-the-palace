@@ -25,6 +25,7 @@
       --coral: #f43f5e;
       --sky: #7dd3fc;
       --panel-bg: rgba(15, 23, 42, 0.72);
+      --brightness: 1;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -35,6 +36,8 @@
       font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
       color: var(--text);
       background: #0f172a;
+      filter: brightness(var(--brightness));
+      transition: filter 0.15s ease;
     }
 
     /* Fullscreen persistent room/palace background */
@@ -49,11 +52,42 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.55));
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.18), rgba(15, 23, 42, 0.45));
       pointer-events: none;
     }
 
-    /* Floating Audio Toggle & Character Badge */
+    /* Splash Screen: Full Palace Image for a few seconds */
+    #splashOverlay {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: url('Palace.png') center/cover no-repeat;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 10vh;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #splashOverlay.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-title-box {
+      text-align: center;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      padding: 14px 28px;
+      border-radius: 20px;
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      animation: fadeUp 0.9s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Floating Top Chrome (Profile + Settings + Audio) */
     .top-chrome {
       position: fixed;
       top: 12px;
@@ -66,32 +100,49 @@
       pointer-events: none;
     }
     .top-chrome > * { pointer-events: auto; }
+    .top-right-btns { display: flex; gap: 8px; align-items: center; }
+
     .player-chip {
       display: flex;
       align-items: center;
       gap: 9px;
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.78);
       backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(125, 211, 252, 0.6);
+      border: 1.5px solid rgba(125, 211, 252, 0.65);
       border-radius: 99px;
       padding: 4px 14px 4px 5px;
       font-size: 13px;
       font-weight: 700;
       color: #e0f2fe;
     }
-    .player-chip img {
+    .initials-avatar {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      object-fit: cover;
-      border: 1.5px solid #38bdf8;
+      background: linear-gradient(135deg, #38bdf8, #0284c7);
+      border: 2px solid #e0f2fe;
+      color: #fff;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.5px;
+      flex-shrink: 0;
     }
-    .audio-fab {
-      width: 44px;
-      height: 44px;
+    .initials-avatar.lg {
+      width: 46px;
+      height: 46px;
+      font-size: 18px;
+    }
+
+    .icon-fab {
+      width: 42px;
+      height: 42px;
       border-radius: 50%;
       border: 2px solid rgba(255, 255, 255, 0.8);
-      background: rgba(15, 23, 42, 0.72);
+      background: rgba(15, 23, 42, 0.76);
       backdrop-filter: blur(10px);
       color: #fff;
       font-size: 18px;
@@ -133,7 +184,7 @@
     .btn-3d {
       border: none;
       border-radius: 14px;
-      padding: 12px 22px;
+      padding: 12px 20px;
       font-family: 'Fredoka', sans-serif;
       font-size: 15px;
       font-weight: 600;
@@ -161,19 +212,19 @@
       box-shadow: 0 5px 0 #047857;
     }
     .btn-3d.soft {
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.16);
       color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.28);
       padding: 8px 14px;
       font-size: 13px;
     }
     .btn-3d:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* STEP 0: LOGIN + STEP 1: COMPACT GENDER SELECTION */
+    /* STEP 0: LOGIN + STEP 1: COMPACT HOME / GENDER PAGE */
     .gender-wrap {
       max-width: 440px;
       text-align: center;
-      background: rgba(15, 23, 42, 0.56);
+      background: rgba(15, 23, 42, 0.58);
       padding: 18px 18px 20px;
     }
     .gender-title {
@@ -189,18 +240,13 @@
     }
     .gender-sub { font-size: 13px; color: #e0f2fe; margin-bottom: 14px; }
 
-    .login-box {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      text-align: left;
-    }
+    .login-box { display: flex; flex-direction: column; gap: 10px; text-align: left; }
     .login-input {
       width: 100%;
       padding: 12px 14px;
       border-radius: 12px;
       border: 1.5px solid rgba(125, 211, 252, 0.55);
-      background: rgba(15, 23, 42, 0.78);
+      background: rgba(15, 23, 42, 0.8);
       color: #f8fafc;
       font-size: 14.5px;
       font-family: inherit;
@@ -210,24 +256,24 @@
     .login-input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25); }
     .login-err { font-size: 12.5px; color: #fda4af; min-height: 16px; text-align: center; }
 
-    .player-logged-badge {
+    .profile-home-card {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      font-size: 12px;
-      color: #bae6fd;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(125, 211, 252, 0.4);
+      gap: 10px;
+      background: rgba(56, 189, 248, 0.16);
+      border: 1px solid rgba(125, 211, 252, 0.45);
       border-radius: 99px;
-      padding: 4px 12px;
+      padding: 5px 14px 5px 6px;
       margin-bottom: 12px;
+      font-size: 12.5px;
+      color: #e0f2fe;
     }
 
     .gender-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 12px;
-      max-width: 280px;
+      max-width: 270px;
       margin: 0 auto 16px;
     }
     .char-card {
@@ -251,12 +297,67 @@
       object-position: center 20%;
       display: block;
     }
-    .char-label {
-      padding: 7px 6px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 14px;
-      color: #fff;
+    .char-label { padding: 7px 6px; font-family: 'Fredoka', sans-serif; font-size: 14px; color: #fff; }
+    .home-actions { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+
+    /* SETTINGS MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(2, 6, 23, 0.7);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
     }
+    .modal-card {
+      width: 100%;
+      max-width: 360px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+    .modal-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 20px;
+      color: #7dd3fc;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .setting-row {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    .setting-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    .setting-slider {
+      width: 100%;
+      accent-color: #38bdf8;
+      cursor: pointer;
+    }
+
+    /* NAV BAR INSIDE STORY / GATE / PUZZLE */
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .nav-group { display: flex; gap: 8px; flex-wrap: wrap; }
 
     /* STEP 3: STORY VIEW */
     .story-banner {
@@ -284,7 +385,7 @@
     }
     .story-title { font-family: 'Cinzel', serif; font-size: 21px; color: #fde047; margin-bottom: 6px; }
     .story-text { font-size: 14.5px; color: #e2e8f0; line-height: 1.6; }
-    .story-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .story-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     /* STEP 4 & 5: ROOM ENTRY WITH GLOWING GATE */
     .gate-stage {
@@ -297,12 +398,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
       margin-bottom: 14px;
     }
-    .gate-stage img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
+    .gate-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .gate-caption {
       position: absolute;
       top: 14px;
@@ -352,14 +448,6 @@
     }
 
     /* STEP 6: ACTIVE PUZZLE UI */
-    .room-topbar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
     .locks-strip {
       display: flex;
       gap: 6px;
@@ -402,7 +490,6 @@
       margin-bottom: 12px;
     }
 
-    /* Diff & Interactive Photo */
     .diff-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .diff-panel, .photo-stage {
       position: relative;
@@ -451,7 +538,6 @@
     }
     .night-overlay.active { opacity: 1; }
 
-    /* Jigsaw & Options */
     .jigsaw-grid { display: grid; gap: 8px; max-width: 280px; margin: 10px auto 14px; }
     .tile-3d {
       aspect-ratio: 1;
@@ -504,33 +590,81 @@
 <body>
   <div id="bgLayer"></div>
 
+  <!-- FULL PALACE SPLASH SCREEN (Shown for ~2.5s before Home Page) -->
+  <div id="splashOverlay">
+    <div class="splash-title-box">
+      <h1 class="gender-title" style="margin-bottom:2px;">Crown of the Palace</h1>
+      <p style="font-size:13px;color:#e0f2fe;">Suncrest Palace awaits...</p>
+    </div>
+  </div>
+
+  <!-- TOP BAR: PLAYER INITIALS + SETTINGS + AUDIO -->
   <div class="top-chrome">
     <div id="playerChip" class="player-chip hidden">
-      <img id="chipAvatar" src="male character closeup image.png" alt="Explorer" />
-      <span id="chipText">Room 1 • 💡 1</span>
+      <span id="chipInitials" class="initials-avatar">--</span>
+      <span id="chipText">Home</span>
     </div>
-    <button id="audioToggle" class="audio-fab" title="Toggle Nature Audio">🔊</button>
+    <div class="top-right-btns">
+      <button id="openSettingsBtn" class="icon-fab" title="Game Settings">⚙️</button>
+      <button id="audioToggle" class="icon-fab" title="Toggle Sound">🔊</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-title">
+        <span>⚙️ Game Settings</span>
+        <button id="closeSettingsBtn" class="btn-3d soft" style="padding:4px 10px;">✕</button>
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>☀️ Game Brightness</span>
+          <span id="brightnessVal">100%</span>
+        </div>
+        <input id="brightnessSlider" class="setting-slider" type="range" min="50" max="150" value="100" />
+      </div>
+      <div class="setting-row">
+        <div class="setting-label">
+          <span>🔊 Game Sound Volume</span>
+          <span id="volumeVal">42%</span>
+        </div>
+        <input id="volumeSlider" class="setting-slider" type="range" min="0" max="100" value="42" />
+      </div>
+      <div class="setting-row" style="display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13.5px;font-weight:700;">Mute All Sound</span>
+        <button id="modalMuteBtn" class="btn-3d soft">🔊 Sound ON</button>
+      </div>
+      <button id="saveSettingsBtn" class="btn-3d sky" style="width:100%;">Done</button>
+    </div>
   </div>
 
   <main class="stage">
-    <!-- STEP 0: FIRST-TIME LOGIN (MANDATORY EMAIL OR MOBILE) -->
+    <!-- STEP 0: FIRST-TIME LOGIN (FULL NAME + EMAIL OR MOBILE) -->
     <section id="loginView" class="glass-card gender-wrap hidden">
       <h1 class="gender-title">Crown of the Palace</h1>
-      <p class="gender-sub">Sign in with your Email ID or Mobile Number to begin your adventure.</p>
+      <p class="gender-sub">Enter your Name and Email ID or Mobile Number to begin.</p>
       <div class="login-box">
-        <input id="loginInput" class="login-input" type="text" placeholder="Enter Email ID or 10-digit Mobile No." autocomplete="email" />
+        <input id="loginName" class="login-input" type="text" placeholder="Full Name (e.g. Divyanshu Tiwari)" autocomplete="name" />
+        <input id="loginInput" class="login-input" type="text" placeholder="Email ID or 10-digit Mobile No." autocomplete="email" />
         <div id="loginErr" class="login-err"></div>
         <button id="loginSubmitBtn" class="btn-3d sky" style="width:100%;">Continue to Palace →</button>
       </div>
     </section>
 
-    <!-- STEP 1 & 2: COMPACT GENDER SELECTION + START BUTTON -->
+    <!-- STEP 1 & 2: HOME PAGE (COMPACT GENDER SELECT + PROFILE + SETTINGS) -->
     <section id="genderView" class="glass-card gender-wrap hidden">
       <h1 class="gender-title">Crown of the Palace</h1>
-      <div id="loggedBadge" class="player-logged-badge">
-        <span id="loggedContact">Explorer</span>
-        <button id="switchUserBtn" style="background:none;border:none;color:#7dd3fc;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;">Change</button>
+
+      <div id="loggedBadge" class="profile-home-card">
+        <span id="homeInitials" class="initials-avatar lg">--</span>
+        <div style="text-align:left;">
+          <div id="homeProfileName" style="font-weight:800;font-size:14px;color:#fff;">--</div>
+          <div id="loggedContact" style="font-size:11px;color:#bae6fd;">Explorer</div>
+        </div>
+        <button id="switchUserBtn" style="background:none;border:none;color:#7dd3fc;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;margin-left:6px;">Change</button>
       </div>
+
       <p class="gender-sub">Pick your explorer to enter Suncrest Palace.</p>
       <div class="gender-grid">
         <div class="char-card" id="pickMale">
@@ -542,11 +676,19 @@
           <div class="char-label">Girl</div>
         </div>
       </div>
-      <button id="startBtn" class="btn-3d amber" disabled>Select Boy or Girl to Start →</button>
+
+      <div class="home-actions">
+        <button id="startBtn" class="btn-3d amber" style="width:100%;" disabled>Select Boy or Girl to Start →</button>
+        <button id="homeSettingsBtn" class="btn-3d soft" style="width:100%;">⚙️ Settings (Brightness &amp; Sound)</button>
+      </div>
     </section>
 
     <!-- STEP 3: PALACE & STORY INTRO -->
     <section id="storyView" class="glass-card hidden">
+      <div class="nav-row">
+        <button id="storyHomeBtn" class="btn-3d soft">🏠 Home</button>
+        <button id="storyBackBtn" class="btn-3d soft">← Back</button>
+      </div>
       <div class="story-banner">
         <img id="storyImg" src="Male character front of the palace gate.png" alt="Explorer at the Palace Gate" />
       </div>
@@ -563,6 +705,12 @@
 
     <!-- STEP 4 & 5: ROOM ENTRY — GLOWING GATE -->
     <section id="gateView" class="glass-card hidden">
+      <div class="nav-row">
+        <div class="nav-group">
+          <button id="gateHomeBtn" class="btn-3d soft">🏠 Home</button>
+          <button id="gateBackBtn" class="btn-3d soft">← Back</button>
+        </div>
+      </div>
       <div class="gate-stage">
         <img id="gateImg" src="Gate room inside.png" alt="Palace Room Gate" />
         <div id="gateCaption" class="gate-caption">Room 1 • The Palace Gatehouse</div>
@@ -578,8 +726,11 @@
 
     <!-- STEP 6: ACTIVE 6-PUZZLE ROOM -->
     <section id="puzzleView" class="glass-card hidden">
-      <div class="room-topbar">
-        <button id="backGateBtn" class="btn-3d soft">← Gate</button>
+      <div class="nav-row">
+        <div class="nav-group">
+          <button id="puzzleHomeBtn" class="btn-3d soft">🏠 Home</button>
+          <button id="backGateBtn" class="btn-3d soft">← Back</button>
+        </div>
         <div id="locksStrip" class="locks-strip"></div>
         <div id="livesStrip" class="lives-strip hidden">Mistakes: <span id="heartsEl">❤️❤️</span></div>
       </div>
@@ -593,6 +744,10 @@
 
     <!-- FINALE: RESTORED PALACE -->
     <section id="victoryView" class="glass-card hidden" style="text-align:center;">
+      <div class="nav-row">
+        <button id="victoryHomeBtn" class="btn-3d soft">🏠 Home</button>
+        <button id="victoryBackBtn" class="btn-3d soft">← Back</button>
+      </div>
       <div class="story-banner">
         <img id="victoryImg" src="Palace.png" alt="Restored Suncrest Palace" />
       </div>
@@ -606,11 +761,20 @@
 
   <script>
     // =====================================================================
-    // ANALYTICS & PLAYER LOGIN STORAGE
+    // ANALYTICS, PLAYER PROFILE & SETTINGS STORAGE
     // =====================================================================
-    const PLAYER_KEY = "cotp_player_profile_v1";
+    const PLAYER_KEY = "cotp_player_profile_v2";
+    const SETTINGS_KEY = "cotp_settings_v1";
     let sessionStartMs = Date.now();
     let playerProfile = null;
+    let gameSettings = { brightness: 100, volume: 42, muted: false };
+
+    function getInitials(fullName) {
+      const parts = (fullName || "").trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "PL";
+      if (parts.length === 1) return parts[0][0].toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
 
     function hashPlayerId(str) {
       let h = 5381;
@@ -629,15 +793,22 @@
     }
 
     function loadPlayer() {
-      try {
-        const raw = localStorage.getItem(PLAYER_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch (e) { return null; }
+      try { const raw = localStorage.getItem(PLAYER_KEY); return raw ? JSON.parse(raw) : null; }
+      catch (e) { return null; }
     }
-
     function savePlayer(p) {
       playerProfile = p;
       try { localStorage.setItem(PLAYER_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+
+    function loadSettings() {
+      try {
+        const raw = localStorage.getItem(SETTINGS_KEY);
+        if (raw) gameSettings = { ...gameSettings, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+    function saveSettings() {
+      try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(gameSettings)); } catch (e) {}
     }
 
     function maskContact(val) {
@@ -671,40 +842,12 @@
         img: "Gate room inside.png",
         portal: { left: 55, top: 62 },
         locks: [
-          {
-            type: "diff",
-            title: "Tap the 3 hidden seals in Picture B!",
-            spots: [
-              { id: "banner", x: 5, y: 40 },
-              { id: "lamp", x: 47, y: 66 },
-              { id: "brazier", x: 91, y: 89 }
-            ]
-          },
-          {
-            type: "lights",
-            phrase: "“Ignite BOTH royal lanterns beside the golden gate.”",
-            spots: [
-              { id: "L", x: 47, y: 66 },
-              { id: "R", x: 66, y: 66 }
-            ]
-          },
+          { type: "diff", title: "Tap the 3 hidden seals in Picture B!", spots: [{ id: "banner", x: 5, y: 40 }, { id: "lamp", x: 47, y: 66 }, { id: "brazier", x: 91, y: 89 }] },
+          { type: "lights", phrase: "“Ignite BOTH royal lanterns beside the golden gate.”", spots: [{ id: "L", x: 47, y: 66 }, { id: "R", x: 66, y: 66 }] },
           { type: "jigsaw", title: "Swap the 2×2 Gatehouse Seal into order 1 → 4!", icons: ["🏰", "🗝️", "🛡️", "👑"] },
-          {
-            type: "clue",
-            title: "Where is the Prince's Crown hidden?",
-            clue: "🪜 ⬇️ 🕯️ 👑",
-            options: ["Royal Roof", "Palace Basement", "Balcony", "Garden"],
-            answer: "Palace Basement"
-          },
-          {
-            type: "tapObject",
-            phrase: "“Tap the Guardian holding the royal shield to claim the Key.”",
-            target: { x: 69, y: 62, w: 12, h: 28 }
-          },
-          {
-            type: "night",
-            phrase: "“When Day turns to Nightfall, the great golden doors open.”"
-          }
+          { type: "clue", title: "Where is the Prince's Crown hidden?", clue: "🪜 ⬇️ 🕯️ 👑", options: ["Royal Roof", "Palace Basement", "Balcony", "Garden"], answer: "Palace Basement" },
+          { type: "tapObject", phrase: "“Tap the Guardian holding the royal shield to claim the Key.”", target: { x: 69, y: 62, w: 12, h: 28 } },
+          { type: "night", phrase: "“When Day turns to Nightfall, the great golden doors open.”" }
         ]
       },
       {
@@ -713,40 +856,12 @@
         img: "Lounge hall.png",
         portal: { left: 50, top: 55 },
         locks: [
-          {
-            type: "diff",
-            title: "Spot 3 hidden seals inside the Grand Lounge!",
-            spots: [
-              { id: "arch", x: 18, y: 42 },
-              { id: "sofa", x: 24, y: 76 },
-              { id: "fire", x: 74, y: 68 }
-            ]
-          },
-          {
-            type: "lights",
-            phrase: "“Awaken BOTH chandeliers above the royal lounge.”",
-            spots: [
-              { id: "L", x: 50, y: 24 },
-              { id: "R", x: 73, y: 18 }
-            ]
-          },
+          { type: "diff", title: "Spot 3 hidden seals inside the Grand Lounge!", spots: [{ id: "arch", x: 18, y: 42 }, { id: "sofa", x: 24, y: 76 }, { id: "fire", x: 74, y: 68 }] },
+          { type: "lights", phrase: "“Awaken BOTH chandeliers above the royal lounge.”", spots: [{ id: "L", x: 50, y: 24 }, { id: "R", x: 73, y: 18 }] },
           { type: "jigsaw", title: "Restore the 2×2 Lounge Crest (1 → 4)!", icons: ["🛋️", "🔥", "🌸", "☕"] },
-          {
-            type: "clue",
-            title: "What shines brightly beyond the Lounge arches?",
-            clue: "💧 ⛰️ ☀️",
-            options: ["Desert", "Waterfall", "Snow Cave", "Harbor"],
-            answer: "Waterfall"
-          },
-          {
-            type: "tapObject",
-            phrase: "“Tap the warm royal fireplace to reveal the Lounge passage.”",
-            target: { x: 74, y: 68, w: 16, h: 22 }
-          },
-          {
-            type: "night",
-            phrase: "“Dim the Lounge to twilight to unseal the Library door.”"
-          }
+          { type: "clue", title: "What shines brightly beyond the Lounge arches?", clue: "💧 ⛰️ ☀️", options: ["Desert", "Waterfall", "Snow Cave", "Harbor"], answer: "Waterfall" },
+          { type: "tapObject", phrase: "“Tap the warm royal fireplace to reveal the Lounge passage.”", target: { x: 74, y: 68, w: 16, h: 22 } },
+          { type: "night", phrase: "“Dim the Lounge to twilight to unseal the Library door.”" }
         ]
       },
       {
@@ -755,40 +870,12 @@
         img: "Library hall.png",
         portal: { left: 66, top: 56 },
         locks: [
-          {
-            type: "diff",
-            title: "Find 3 hidden seals in the Royal Library!",
-            spots: [
-              { id: "banner", x: 11, y: 44 },
-              { id: "table", x: 28, y: 82 },
-              { id: "globe", x: 81, y: 84 }
-            ]
-          },
-          {
-            type: "lights",
-            phrase: "“Tap the study lamp AND the brass globe to wake the archive.”",
-            spots: [
-              { id: "L", x: 26, y: 74 },
-              { id: "R", x: 81, y: 84 }
-            ]
-          },
+          { type: "diff", title: "Find 3 hidden seals in the Royal Library!", spots: [{ id: "banner", x: 11, y: 44 }, { id: "table", x: 28, y: 82 }, { id: "globe", x: 81, y: 84 }] },
+          { type: "lights", phrase: "“Tap the study lamp AND the brass globe to wake the archive.”", spots: [{ id: "L", x: 26, y: 74 }, { id: "R", x: 81, y: 84 }] },
           { type: "jigsaw", title: "Align the 2×2 Royal Archive Tiles (1 → 4)!", icons: ["📚", "🕯️", "🧭", "📜"] },
-          {
-            type: "clue",
-            title: "Which hall lies beyond the Library's golden seal?",
-            clue: "🪞 ✨ 👑",
-            options: ["Kitchen", "Mirror Corridor", "Stables", "Courtyard"],
-            answer: "Mirror Corridor"
-          },
-          {
-            type: "tapObject",
-            phrase: "“Tap the grand golden chandelier under the Library dome.”",
-            target: { x: 60, y: 26, w: 18, h: 24 }
-          },
-          {
-            type: "night",
-            phrase: "“Bring quiet night to the Library to open the Mirror Corridor.”"
-          }
+          { type: "clue", title: "Which hall lies beyond the Library's golden seal?", clue: "🪞 ✨ 👑", options: ["Kitchen", "Mirror Corridor", "Stables", "Courtyard"], answer: "Mirror Corridor" },
+          { type: "tapObject", phrase: "“Tap the grand golden chandelier under the Library dome.”", target: { x: 60, y: 26, w: 18, h: 24 } },
+          { type: "night", phrase: "“Bring quiet night to the Library to open the Mirror Corridor.”" }
         ]
       },
       {
@@ -797,40 +884,12 @@
         img: "Mirror Coridor.png",
         portal: { left: 50, top: 64 },
         locks: [
-          {
-            type: "diff",
-            title: "Spot 3 hidden seals along the Mirror Corridor!",
-            spots: [
-              { id: "lampL", x: 36, y: 42 },
-              { id: "lampR", x: 64, y: 42 },
-              { id: "door", x: 50, y: 66 }
-            ]
-          },
-          {
-            type: "lights",
-            phrase: "“Light BOTH hanging corridor lanterns to pierce the illusion.”",
-            spots: [
-              { id: "L", x: 36, y: 42 },
-              { id: "R", x: 64, y: 42 }
-            ]
-          },
+          { type: "diff", title: "Spot 3 hidden seals along the Mirror Corridor!", spots: [{ id: "lampL", x: 36, y: 42 }, { id: "lampR", x: 64, y: 42 }, { id: "door", x: 50, y: 66 }] },
+          { type: "lights", phrase: "“Light BOTH hanging corridor lanterns to pierce the illusion.”", spots: [{ id: "L", x: 36, y: 42 }, { id: "R", x: 64, y: 42 }] },
           { type: "jigsaw", title: "Solve the 2×2 Mirror Seal (1 → 4)!", icons: ["🪞", "💎", "🕯️", "✨"] },
-          {
-            type: "clue",
-            title: "Where does the far door of this corridor lead?",
-            clue: "🔽 🏰 👑",
-            options: ["Basement Vault", "Tower Peak", "River Boat", "Market"],
-            answer: "Basement Vault"
-          },
-          {
-            type: "tapObject",
-            phrase: "“Tap the golden double door at the far end of the corridor.”",
-            target: { x: 50, y: 65, w: 12, h: 20 }
-          },
-          {
-            type: "night",
-            phrase: "“Cast twilight across the mirrors to reveal the Basement stairs.”"
-          }
+          { type: "clue", title: "Where does the far door of this corridor lead?", clue: "🔽 🏰 👑", options: ["Basement Vault", "Tower Peak", "River Boat", "Market"], answer: "Basement Vault" },
+          { type: "tapObject", phrase: "“Tap the golden double door at the far end of the corridor.”", target: { x: 50, y: 65, w: 12, h: 20 } },
+          { type: "night", phrase: "“Cast twilight across the mirrors to reveal the Basement stairs.”" }
         ]
       },
       {
@@ -839,209 +898,143 @@
         img: "Basement.png",
         portal: { left: 50, top: 76 },
         locks: [
-          {
-            type: "diff",
-            title: "Find 3 hidden seals inside the Basement Vault!",
-            spots: [
-              { id: "skylight", x: 52, y: 18 },
-              { id: "brazierL", x: 43, y: 68 },
-              { id: "brazierR", x: 71, y: 71 }
-            ]
-          },
-          {
-            type: "lights",
-            phrase: "“Ignite BOTH vault fire bowls to illuminate the royal seal.”",
-            spots: [
-              { id: "L", x: 43, y: 68 },
-              { id: "R", x: 71, y: 71 }
-            ]
-          },
+          { type: "diff", title: "Find 3 hidden seals inside the Basement Vault!", spots: [{ id: "skylight", x: 52, y: 18 }, { id: "brazierL", x: 43, y: 68 }, { id: "brazierR", x: 71, y: 71 }] },
+          { type: "lights", phrase: "“Ignite BOTH vault fire bowls to illuminate the royal seal.”", spots: [{ id: "L", x: 43, y: 68 }, { id: "R", x: 71, y: 71 }] },
           { type: "jigsaw", title: "Unlock the 2×2 Crown Vault (1 → 4)!", icons: ["⛓️", "🗝️", "💎", "👑"] },
-          {
-            type: "clue",
-            title: "Where must you place the recovered Prince's Crown?",
-            clue: "👑 ⬆️ 🗿 🏛️",
-            options: ["River Bank", "Prince's Statue Head", "Gate Wall", "Bookshelf"],
-            answer: "Prince's Statue Head"
-          },
-          {
-            type: "tapObject",
-            phrase: "“Tap the glowing chandelier chain above the stone circle.”",
-            target: { x: 52, y: 36, w: 18, h: 24 }
-          },
-          {
-            type: "night",
-            phrase: "“Seal the darkness away to claim the Crown & restore the palace!”"
-          }
+          { type: "clue", title: "Where must you place the recovered Prince's Crown?", clue: "👑 ⬆️ 🗿 🏛️", options: ["River Bank", "Prince's Statue Head", "Gate Wall", "Bookshelf"], answer: "Prince's Statue Head" },
+          { type: "tapObject", phrase: "“Tap the glowing chandelier chain above the stone circle.”", target: { x: 52, y: 36, w: 18, h: 24 } },
+          { type: "night", phrase: "“Seal the darkness away to claim the Crown & restore the palace!”" }
         ]
       }
     ];
 
     const STORY = [
-      {
-        title: "The Faded Suncrest Palace",
-        text: "Long ago, Suncrest Palace shone with golden light and peaceful mountain rivers. Its magic flowed from the <b>Prince's Crown</b> resting atop his statue in the Center Hall."
-      },
-      {
-        title: "The Missing Crown",
-        text: "One silent night, the Crown vanished into the deepest <b>Palace Basement</b>. Five grand rooms sealed themselves with ancient riddles, waiting for a brave explorer."
-      },
-      {
-        title: "Your Journey Begins",
-        text: "In every room, tap the <b>glowing gate</b> and solve all <b>6 locks</b>. Reach the Basement, reclaim the <b>Prince's Crown</b>, and restore the palace aura!"
-      }
+      { title: "The Faded Suncrest Palace", text: "Long ago, Suncrest Palace shone with golden light and peaceful mountain rivers. Its magic flowed from the <b>Prince's Crown</b> resting atop his statue in the Center Hall." },
+      { title: "The Missing Crown", text: "One silent night, the Crown vanished into the deepest <b>Palace Basement</b>. Five grand rooms sealed themselves with ancient riddles, waiting for a brave explorer." },
+      { title: "Your Journey Begins", text: "In every room, tap the <b>glowing gate</b> and solve all <b>6 locks</b>. Reach the Basement, reclaim the <b>Prince's Crown</b>, and restore the palace aura!" }
     ];
 
     // =====================================================================
-    // CONTINUOUS NATURE AUDIO ENGINE + HEAVY DOOR OPEN SOUND
+    // AUDIO ENGINE + SETTINGS CONTROLS
     // =====================================================================
-    let audioCtx = null, masterGain = null, muted = false;
+    let audioCtx = null, masterGain = null;
     let natureStarted = false, birdTimer = null;
 
     function initAudio() {
       if (!audioCtx) {
         audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         masterGain = audioCtx.createGain();
-        masterGain.gain.value = muted ? 0 : 0.42;
+        masterGain.gain.value = gameSettings.muted ? 0 : gameSettings.volume / 100;
         masterGain.connect(audioCtx.destination);
       }
       if (audioCtx.state === "suspended") audioCtx.resume();
     }
 
+    function applySettingsUI() {
+      document.documentElement.style.setProperty("--brightness", (gameSettings.brightness / 100).toFixed(2));
+      document.getElementById("brightnessSlider").value = gameSettings.brightness;
+      document.getElementById("brightnessVal").textContent = gameSettings.brightness + "%";
+      document.getElementById("volumeSlider").value = gameSettings.volume;
+      document.getElementById("volumeVal").textContent = gameSettings.volume + "%";
+      document.getElementById("audioToggle").textContent = gameSettings.muted ? "🔇" : "🔊";
+      document.getElementById("modalMuteBtn").textContent = gameSettings.muted ? "🔇 Sound OFF" : "🔊 Sound ON";
+      if (masterGain && audioCtx) {
+        masterGain.gain.setTargetAtTime(gameSettings.muted ? 0 : gameSettings.volume / 100, audioCtx.currentTime, 0.08);
+      }
+    }
+
+    function openSettings() { document.getElementById("settingsModal").classList.remove("hidden"); applySettingsUI(); }
+    function closeSettings() { document.getElementById("settingsModal").classList.add("hidden"); saveSettings(); }
+
+    document.getElementById("openSettingsBtn").onclick = openSettings;
+    document.getElementById("homeSettingsBtn").onclick = openSettings;
+    document.getElementById("closeSettingsBtn").onclick = closeSettings;
+    document.getElementById("saveSettingsBtn").onclick = closeSettings;
+
+    document.getElementById("brightnessSlider").oninput = (e) => {
+      gameSettings.brightness = Number(e.target.value);
+      applySettingsUI();
+      saveSettings();
+    };
+    document.getElementById("volumeSlider").oninput = (e) => {
+      initAudio();
+      gameSettings.volume = Number(e.target.value);
+      if (gameSettings.volume > 0 && gameSettings.muted) gameSettings.muted = false;
+      applySettingsUI();
+      saveSettings();
+    };
+    function toggleMute() {
+      initAudio();
+      gameSettings.muted = !gameSettings.muted;
+      applySettingsUI();
+      saveSettings();
+    }
+    document.getElementById("audioToggle").onclick = toggleMute;
+    document.getElementById("modalMuteBtn").onclick = toggleMute;
+
     function playDoorOpenSound() {
       initAudio();
-      if (muted || !audioCtx) return;
+      if (gameSettings.muted || !audioCtx) return;
       const now = audioCtx.currentTime;
+      const clickOsc = audioCtx.createOscillator(), clickGain = audioCtx.createGain();
+      clickOsc.type = "triangle"; clickOsc.frequency.setValueAtTime(320, now); clickOsc.frequency.exponentialRampToValueAtTime(95, now + 0.09);
+      clickGain.gain.setValueAtTime(0.32, now); clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      clickOsc.connect(clickGain); clickGain.connect(masterGain); clickOsc.start(now); clickOsc.stop(now + 0.12);
 
-      // 1. Metallic lock latch click
-      const clickOsc = audioCtx.createOscillator();
-      const clickGain = audioCtx.createGain();
-      clickOsc.type = "triangle";
-      clickOsc.frequency.setValueAtTime(320, now);
-      clickOsc.frequency.exponentialRampToValueAtTime(95, now + 0.09);
-      clickGain.gain.setValueAtTime(0.32, now);
-      clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
-      clickOsc.connect(clickGain);
-      clickGain.connect(masterGain);
-      clickOsc.start(now);
-      clickOsc.stop(now + 0.12);
+      const creakOsc = audioCtx.createOscillator(), creakFilter = audioCtx.createBiquadFilter(), creakGain = audioCtx.createGain();
+      creakOsc.type = "sawtooth"; creakOsc.frequency.setValueAtTime(115, now + 0.14); creakOsc.frequency.linearRampToValueAtTime(72, now + 0.78); creakOsc.frequency.linearRampToValueAtTime(96, now + 1.25);
+      creakFilter.type = "bandpass"; creakFilter.frequency.setValueAtTime(280, now + 0.14); creakFilter.Q.value = 3.2;
+      creakGain.gain.setValueAtTime(0.001, now + 0.14); creakGain.gain.linearRampToValueAtTime(0.18, now + 0.35); creakGain.gain.linearRampToValueAtTime(0.12, now + 0.95); creakGain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+      creakOsc.connect(creakFilter); creakFilter.connect(creakGain); creakGain.connect(masterGain); creakOsc.start(now + 0.14); creakOsc.stop(now + 1.5);
 
-      // 2. Heavy wooden/stone door creak (slow pitch sweep)
-      const creakOsc = audioCtx.createOscillator();
-      const creakFilter = audioCtx.createBiquadFilter();
-      const creakGain = audioCtx.createGain();
-      creakOsc.type = "sawtooth";
-      creakOsc.frequency.setValueAtTime(115, now + 0.14);
-      creakOsc.frequency.linearRampToValueAtTime(72, now + 0.78);
-      creakOsc.frequency.linearRampToValueAtTime(96, now + 1.25);
-      creakFilter.type = "bandpass";
-      creakFilter.frequency.setValueAtTime(280, now + 0.14);
-      creakFilter.Q.value = 3.2;
-      creakGain.gain.setValueAtTime(0.001, now + 0.14);
-      creakGain.gain.linearRampToValueAtTime(0.18, now + 0.35);
-      creakGain.gain.linearRampToValueAtTime(0.12, now + 0.95);
-      creakGain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
-      creakOsc.connect(creakFilter);
-      creakFilter.connect(creakGain);
-      creakGain.connect(masterGain);
-      creakOsc.start(now + 0.14);
-      creakOsc.stop(now + 1.5);
-
-      // 3. Soft low thud as the heavy door rests open
-      const thud = audioCtx.createOscillator();
-      const thudG = audioCtx.createGain();
-      thud.type = "sine";
-      thud.frequency.setValueAtTime(88, now + 1.32);
-      thud.frequency.exponentialRampToValueAtTime(34, now + 1.62);
-      thudG.gain.setValueAtTime(0.28, now + 1.32);
-      thudG.gain.exponentialRampToValueAtTime(0.001, now + 1.65);
-      thud.connect(thudG);
-      thudG.connect(masterGain);
-      thud.start(now + 1.32);
-      thud.stop(now + 1.68);
+      const thud = audioCtx.createOscillator(), thudG = audioCtx.createGain();
+      thud.type = "sine"; thud.frequency.setValueAtTime(88, now + 1.32); thud.frequency.exponentialRampToValueAtTime(34, now + 1.62);
+      thudG.gain.setValueAtTime(0.28, now + 1.32); thudG.gain.exponentialRampToValueAtTime(0.001, now + 1.65);
+      thud.connect(thudG); thudG.connect(masterGain); thud.start(now + 1.32); thud.stop(now + 1.68);
     }
 
     function startContinuousNature() {
       initAudio();
       if (natureStarted) return;
       natureStarted = true;
-
       const len = audioCtx.sampleRate * 3;
       const riverBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
       const rData = riverBuf.getChannelData(0);
       for (let i = 0; i < len; i++) rData[i] = (Math.random() * 2 - 1) * 0.25;
-      const riverSrc = audioCtx.createBufferSource();
-      riverSrc.buffer = riverBuf;
-      riverSrc.loop = true;
-      const riverFilter = audioCtx.createBiquadFilter();
-      riverFilter.type = "bandpass";
-      riverFilter.frequency.value = 520;
-      riverFilter.Q.value = 0.7;
-      const riverGain = audioCtx.createGain();
-      riverGain.gain.value = 0.085;
-      riverSrc.connect(riverFilter);
-      riverFilter.connect(riverGain);
-      riverGain.connect(masterGain);
-      riverSrc.start();
+      const riverSrc = audioCtx.createBufferSource(); riverSrc.buffer = riverBuf; riverSrc.loop = true;
+      const riverFilter = audioCtx.createBiquadFilter(); riverFilter.type = "bandpass"; riverFilter.frequency.value = 520; riverFilter.Q.value = 0.7;
+      const riverGain = audioCtx.createGain(); riverGain.gain.value = 0.085;
+      riverSrc.connect(riverFilter); riverFilter.connect(riverGain); riverGain.connect(masterGain); riverSrc.start();
 
       const windBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
       const wData = windBuf.getChannelData(0);
       for (let i = 0; i < len; i++) wData[i] = (Math.random() * 2 - 1) * 0.2;
-      const windSrc = audioCtx.createBufferSource();
-      windSrc.buffer = windBuf;
-      windSrc.loop = true;
-      const windFilter = audioCtx.createBiquadFilter();
-      windFilter.type = "lowpass";
-      windFilter.frequency.value = 260;
-      const windGain = audioCtx.createGain();
-      windGain.gain.value = 0.07;
-      const lfo = audioCtx.createOscillator();
-      const lfoGain = audioCtx.createGain();
-      lfo.frequency.value = 0.14;
-      lfoGain.gain.value = 110;
-      lfo.connect(lfoGain);
-      lfoGain.connect(windFilter.frequency);
-      lfo.start();
-      windSrc.connect(windFilter);
-      windFilter.connect(windGain);
-      windGain.connect(masterGain);
-      windSrc.start();
+      const windSrc = audioCtx.createBufferSource(); windSrc.buffer = windBuf; windSrc.loop = true;
+      const windFilter = audioCtx.createBiquadFilter(); windFilter.type = "lowpass"; windFilter.frequency.value = 260;
+      const windGain = audioCtx.createGain(); windGain.gain.value = 0.07;
+      const lfo = audioCtx.createOscillator(), lfoGain = audioCtx.createGain();
+      lfo.frequency.value = 0.14; lfoGain.gain.value = 110; lfo.connect(lfoGain); lfoGain.connect(windFilter.frequency); lfo.start();
+      windSrc.connect(windFilter); windFilter.connect(windGain); windGain.connect(masterGain); windSrc.start();
 
       const chirp = () => {
-        if (!audioCtx || muted) return;
-        const now = audioCtx.currentTime;
-        const base = 1750 + Math.random() * 1200;
+        if (!audioCtx || gameSettings.muted) return;
+        const now = audioCtx.currentTime, base = 1750 + Math.random() * 1200;
         [0, 0.14].forEach((off, i) => {
-          const osc = audioCtx.createOscillator();
-          const g = audioCtx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(base + i * 240, now + off);
-          osc.frequency.exponentialRampToValueAtTime(base + 540 + i * 200, now + off + 0.09);
-          g.gain.setValueAtTime(0.0001, now + off);
-          g.gain.linearRampToValueAtTime(0.06, now + off + 0.02);
-          g.gain.exponentialRampToValueAtTime(0.0001, now + off + 0.13);
-          osc.connect(g); g.connect(masterGain);
-          osc.start(now + off); osc.stop(now + off + 0.15);
+          const osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+          osc.type = "sine"; osc.frequency.setValueAtTime(base + i * 240, now + off); osc.frequency.exponentialRampToValueAtTime(base + 540 + i * 200, now + off + 0.09);
+          g.gain.setValueAtTime(0.0001, now + off); g.gain.linearRampToValueAtTime(0.06, now + off + 0.02); g.gain.exponentialRampToValueAtTime(0.0001, now + off + 0.13);
+          osc.connect(g); g.connect(masterGain); osc.start(now + off); osc.stop(now + off + 0.15);
         });
       };
       chirp();
-      birdTimer = setInterval(() => {
-        if (!muted && Math.random() > 0.28) chirp();
-      }, 2900);
+      birdTimer = setInterval(() => { if (!gameSettings.muted && Math.random() > 0.28) chirp(); }, 2900);
     }
 
     function playTone(freq, dur = 0.18, vol = 0.18) {
-      if (!audioCtx || muted) return;
-      const now = audioCtx.currentTime;
-      const o = audioCtx.createOscillator();
-      const g = audioCtx.createGain();
-      o.type = "sine";
-      o.frequency.value = freq;
-      g.gain.setValueAtTime(0.001, now);
-      g.gain.linearRampToValueAtTime(vol, now + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.001, now + dur);
-      o.connect(g); g.connect(masterGain);
-      o.start(now); o.stop(now + dur + 0.04);
+      if (!audioCtx || gameSettings.muted) return;
+      const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.value = freq; g.gain.setValueAtTime(0.001, now); g.gain.linearRampToValueAtTime(vol, now + 0.015); g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      o.connect(g); g.connect(masterGain); o.start(now); o.stop(now + dur + 0.04);
     }
     function sfx(kind) {
       initAudio();
@@ -1050,24 +1043,10 @@
       else if (kind === "tap") playTone(500, 0.08, 0.12);
     }
 
-    document.getElementById("audioToggle").onclick = (e) => {
-      initAudio();
-      muted = !muted;
-      e.target.textContent = muted ? "🔇" : "🔊";
-      if (masterGain) masterGain.gain.setTargetAtTime(muted ? 0 : 0.42, audioCtx.currentTime, 0.1);
-    };
-
     // =====================================================================
     // GAME STATE & VIEW CONTROLLER
     // =====================================================================
-    let gender = null;
-    let storyIdx = 0;
-    let roomIdx = 0;
-    let lockIdx = 0;
-    let hints = 1;
-    let solvedLocks = {};
-    let stepSolved = false;
-    let mistakes = 0;
+    let gender = null, storyIdx = 0, roomIdx = 0, lockIdx = 0, hints = 1, solvedLocks = {}, stepSolved = false, mistakes = 0;
 
     const bgLayer = document.getElementById("bgLayer");
     function setBg(url) { bgLayer.style.backgroundImage = `url('${url}')`; }
@@ -1075,28 +1054,48 @@
       ["loginView", "genderView", "storyView", "gateView", "puzzleView", "victoryView"].forEach((v) => {
         document.getElementById(v).classList.toggle("hidden", v !== id);
       });
+      updateChip(id);
     }
-    function updateChip() {
+
+    function updateChip(activeViewId) {
       const chip = document.getElementById("playerChip");
-      if (!gender) { chip.classList.add("hidden"); return; }
+      if (!playerProfile || activeViewId === "loginView" || activeViewId === "genderView") {
+        chip.classList.add("hidden");
+        return;
+      }
       chip.classList.remove("hidden");
-      document.getElementById("chipAvatar").src = gender === "male" ? ASSETS.maleClose : ASSETS.femaleClose;
+      document.getElementById("chipInitials").textContent = playerProfile.initials || "PL";
       document.getElementById("chipText").textContent = `Room ${roomIdx + 1}/5 • 💡 ${hints}`;
     }
 
+    function goHome() {
+      sfx("tap");
+      setBg(ASSETS.palace);
+      enterHomeView();
+    }
+
     // STEP 0: LOGIN LOGIC
-    function enterGenderView() {
+    function enterHomeView() {
+      const initials = playerProfile.initials || getInitials(playerProfile.name);
+      document.getElementById("homeInitials").textContent = initials;
+      document.getElementById("homeProfileName").textContent = initials;
       document.getElementById("loggedContact").textContent = maskContact(playerProfile.contact);
       showView("genderView");
     }
 
     document.getElementById("loginSubmitBtn").onclick = () => {
+      const fullName = document.getElementById("loginName").value.trim();
       const raw = document.getElementById("loginInput").value.trim();
       const errEl = document.getElementById("loginErr");
       const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw);
       const digits = raw.replace(/\D/g, "");
       const isMobile = digits.length >= 10 && digits.length <= 13;
 
+      if (fullName.length < 2) {
+        errEl.textContent = "Please enter your First Name and Surname.";
+        sfx("err");
+        return;
+      }
       if (!isEmail && !isMobile) {
         errEl.textContent = "Please enter a valid Email ID or 10-digit Mobile Number.";
         sfx("err");
@@ -1109,6 +1108,8 @@
       const visits = (existing && existing.idHash === hashPlayerId(key)) ? (existing.visits || 1) + 1 : 1;
 
       savePlayer({
+        name: fullName,
+        initials: getInitials(fullName),
         contact: key,
         idHash: hashPlayerId(key),
         loginType: isEmail ? "email" : "mobile",
@@ -1118,15 +1119,16 @@
 
       trackEvent("player_login", { method: isEmail ? "email" : "mobile" });
       sfx("win");
-      enterGenderView();
+      enterHomeView();
     };
 
     document.getElementById("switchUserBtn").onclick = () => {
+      document.getElementById("loginName").value = playerProfile ? (playerProfile.name || "") : "";
       document.getElementById("loginInput").value = "";
       showView("loginView");
     };
 
-    // STEP 1 & 2: GENDER SELECT + START
+    // STEP 1 & 2: HOME / GENDER SELECT
     const pickMale = document.getElementById("pickMale");
     const pickFemale = document.getElementById("pickFemale");
     const startBtn = document.getElementById("startBtn");
@@ -1138,7 +1140,6 @@
       setBg(g === "male" ? ASSETS.maleGate : ASSETS.femaleGate);
       startBtn.disabled = false;
       startBtn.textContent = `Start as ${g === "male" ? "Boy" : "Girl"} →`;
-      updateChip();
       sfx("tap");
     }
     pickMale.onclick = () => chooseGender("male");
@@ -1165,6 +1166,12 @@
       ).join("");
       document.getElementById("nextStoryBtn").textContent = storyIdx < STORY.length - 1 ? "Next →" : "Enter Gate Room →";
     }
+    document.getElementById("storyHomeBtn").onclick = goHome;
+    document.getElementById("storyBackBtn").onclick = () => {
+      sfx("tap");
+      if (storyIdx > 0) { storyIdx--; renderStory(); }
+      else goHome();
+    };
     document.getElementById("nextStoryBtn").onclick = () => {
       sfx("tap");
       if (storyIdx < STORY.length - 1) { storyIdx++; renderStory(); }
@@ -1177,24 +1184,31 @@
       roomIdx = rIdx;
       const room = ROOMS[rIdx];
       setBg(room.img);
-      updateChip();
       trackEvent("room_entered", { room_id: room.id, room_name: room.name });
 
       document.getElementById("gateImg").src = room.img;
       document.getElementById("gateCaption").textContent = `Room ${room.id} • ${room.name}`;
+      document.getElementById("gateBackBtn").onclick = () => {
+        sfx("tap");
+        if (rIdx > 0) openRoomGate(rIdx - 1);
+        else { renderStory(); showView("storyView"); }
+      };
       const portal = document.getElementById("gatePortal");
       portal.style.left = room.portal.left + "%";
       portal.style.top = room.portal.top + "%";
-      portal.onclick = () => {
-        playDoorOpenSound();
-        openLock(rIdx, 0);
-      };
+      portal.onclick = () => { playDoorOpenSound(); openLock(rIdx, 0); };
       showView("gateView");
     }
+    document.getElementById("gateHomeBtn").onclick = goHome;
 
-    document.getElementById("backGateBtn").onclick = () => { sfx("tap"); openRoomGate(roomIdx); };
+    // STEP 6: ACTIVE PUZZLES
+    document.getElementById("puzzleHomeBtn").onclick = goHome;
+    document.getElementById("backGateBtn").onclick = () => {
+      sfx("tap");
+      if (lockIdx > 0) openLock(roomIdx, lockIdx - 1);
+      else openRoomGate(roomIdx);
+    };
 
-    // STEP 6: PLAYABLE 6 LOCKS PER ROOM
     function updateLocksBar() {
       const done = solvedLocks[roomIdx] || [];
       document.getElementById("locksStrip").innerHTML = [0,1,2,3,4,5].map((i) =>
@@ -1203,7 +1217,7 @@
       const hintBtn = document.getElementById("hintBtn");
       hintBtn.textContent = `💡 Use Hint (${hints})`;
       hintBtn.disabled = hints <= 0 || stepSolved;
-      updateChip();
+      updateChip("puzzleView");
     }
 
     function setFeedback(text, cls = "") {
@@ -1222,10 +1236,7 @@
         hints += 1;
         msg = `🏆 Room ${roomIdx + 1} Cleared! Door is opening... +1 Hint!`;
         playDoorOpenSound();
-        trackEvent("room_cleared", {
-          room_id: roomIdx + 1,
-          play_seconds: Math.round((Date.now() - sessionStartMs) / 1000)
-        });
+        trackEvent("room_cleared", { room_id: roomIdx + 1, play_seconds: Math.round((Date.now() - sessionStartMs) / 1000) });
       } else {
         sfx("win");
       }
@@ -1234,46 +1245,32 @@
 
       const nxt = document.getElementById("nextLockBtn");
       nxt.classList.remove("hidden");
-      if (lockIdx < 5) {
-        nxt.textContent = "Next Lock →";
-        nxt.onclick = () => openLock(roomIdx, lockIdx + 1);
-      } else if (roomIdx < ROOMS.length - 1) {
-        nxt.textContent = `Enter Room ${roomIdx + 2} Gate →`;
-        nxt.onclick = () => openRoomGate(roomIdx + 1);
-      } else {
+      if (lockIdx < 5) { nxt.textContent = "Next Lock →"; nxt.onclick = () => openLock(roomIdx, lockIdx + 1); }
+      else if (roomIdx < ROOMS.length - 1) { nxt.textContent = `Enter Room ${roomIdx + 2} Gate →`; nxt.onclick = () => openRoomGate(roomIdx + 1); }
+      else {
         nxt.textContent = "Place Crown on Statue →";
         nxt.onclick = () => {
           setBg(ASSETS.palace);
           sfx("win");
-          trackEvent("game_completed", {
-            total_play_seconds: Math.round((Date.now() - sessionStartMs) / 1000)
-          });
+          trackEvent("game_completed", { total_play_seconds: Math.round((Date.now() - sessionStartMs) / 1000) });
           showView("victoryView");
         };
       }
     }
 
     function handleMistake() {
-      mistakes++;
-      sfx("err");
+      mistakes++; sfx("err");
       const left = 2 - mistakes;
       document.getElementById("heartsEl").textContent = "❤️".repeat(Math.max(0, left)) + "🤍".repeat(Math.min(2, mistakes));
       if (mistakes >= 3) {
         setFeedback("3 mistakes! Moving 1 step back...", "err");
         setTimeout(() => openLock(roomIdx, Math.max(0, lockIdx - 1)), 1200);
-      } else {
-        setFeedback(`Wrong spot! ${left} mistake${left === 1 ? "" : "s"} left.`, "err");
-      }
+      } else setFeedback(`Wrong spot! ${left} mistake${left === 1 ? "" : "s"} left.`, "err");
     }
 
     function openLock(rIdx, lIdx) {
-      roomIdx = rIdx;
-      lockIdx = lIdx;
-      stepSolved = false;
-      mistakes = 0;
-
-      const room = ROOMS[rIdx];
-      const lock = room.locks[lIdx];
+      roomIdx = rIdx; lockIdx = lIdx; stepSolved = false; mistakes = 0;
+      const room = ROOMS[rIdx], lock = room.locks[lIdx];
       setBg(room.img);
       showView("puzzleView");
       document.getElementById("nextLockBtn").classList.add("hidden");
@@ -1287,18 +1284,7 @@
         document.getElementById("livesStrip").classList.remove("hidden");
         document.getElementById("heartsEl").textContent = "❤️❤️";
         let found = [];
-        area.innerHTML = `
-          <div class="type-tag">Lock ${lIdx + 1} • Spot the Difference</div>
-          <div class="prompt-title">${lock.title} (<span id="foundCnt">0</span>/${lock.spots.length})</div>
-          <div class="diff-wrap">
-            <div class="diff-panel"><span class="diff-label">Original</span><img src="${room.img}" /></div>
-            <div class="diff-panel" id="panelB">
-              <span class="diff-label">Tap the ${lock.spots.length} Seals</span>
-              <img src="${room.img}" id="imgB" />
-              ${lock.spots.map(s => `<div class="hotspot" data-id="${s.id}" style="left:${s.x}%;top:${s.y}%;width:15%;height:19%;"></div>`).join("")}
-            </div>
-          </div>
-        `;
+        area.innerHTML = `<div class="type-tag">Lock ${lIdx + 1} • Spot the Difference</div><div class="prompt-title">${lock.title} (<span id="foundCnt">0</span>/${lock.spots.length})</div><div class="diff-wrap"><div class="diff-panel"><span class="diff-label">Original</span><img src="${room.img}" /></div><div class="diff-panel" id="panelB"><span class="diff-label">Tap the ${lock.spots.length} Seals</span><img src="${room.img}" id="imgB" />${lock.spots.map(s => `<div class="hotspot" data-id="${s.id}" style="left:${s.x}%;top:${s.y}%;width:15%;height:19%;"></div>`).join("")}</div></div>`;
         const panelB = document.getElementById("panelB");
         panelB.onclick = (e) => {
           if (stepSolved || mistakes >= 3) return;
@@ -1321,14 +1307,7 @@
       }
       else if (lock.type === "lights") {
         let lit = {};
-        area.innerHTML = `
-          <div class="type-tag">Lock ${lIdx + 1} • Decode & Change Picture</div>
-          <div class="phrase-banner">${lock.phrase}</div>
-          <div class="photo-stage">
-            <img src="${room.img}" />
-            ${lock.spots.map(s => `<div class="hotspot" id="spot_${s.id}" style="left:${s.x}%;top:${s.y}%;width:12%;height:18%;"></div>`).join("")}
-          </div>
-        `;
+        area.innerHTML = `<div class="type-tag">Lock ${lIdx + 1} • Decode & Change Picture</div><div class="phrase-banner">${lock.phrase}</div><div class="photo-stage"><img src="${room.img}" />${lock.spots.map(s => `<div class="hotspot" id="spot_${s.id}" style="left:${s.x}%;top:${s.y}%;width:12%;height:18%;"></div>`).join("")}</div>`;
         lock.spots.forEach(s => {
           document.getElementById(`spot_${s.id}`).onclick = (e) => {
             if (stepSolved) return;
@@ -1336,114 +1315,67 @@
             if (Object.keys(lit).length === lock.spots.length) markSolved();
           };
         });
-        document.getElementById("hintBtn").onclick = () => {
-          if (stepSolved || hints <= 0) return;
-          hints--; updateLocksBar();
-          lock.spots.forEach(s => document.getElementById(`spot_${s.id}`).click());
-        };
+        document.getElementById("hintBtn").onclick = () => { if (stepSolved || hints <= 0) return; hints--; updateLocksBar(); lock.spots.forEach(s => document.getElementById(`spot_${s.id}`).click()); };
       }
       else if (lock.type === "jigsaw") {
-        const tiles = lock.icons.map((ic, i) => ({
-          id: i, icon: ic,
-          bg: ["linear-gradient(135deg,#6366f1,#8b5cf6)", "linear-gradient(135deg,#f59e0b,#ea580c)", "linear-gradient(135deg,#0ea5e9,#2563eb)", "linear-gradient(135deg,#10b981,#059669)"][i]
-        }));
+        const tiles = lock.icons.map((ic, i) => ({ id: i, icon: ic, bg: ["linear-gradient(135deg,#6366f1,#8b5cf6)", "linear-gradient(135deg,#f59e0b,#ea580c)", "linear-gradient(135deg,#0ea5e9,#2563eb)", "linear-gradient(135deg,#10b981,#059669)"][i] }));
         let state = [tiles[2], tiles[0], tiles[3], tiles[1]], sel = null;
         area.innerHTML = `<div class="type-tag">Lock ${lIdx + 1} • 3D Seal Puzzle</div><div class="prompt-title">${lock.title}</div><div class="jigsaw-grid" id="jg" style="grid-template-columns:1fr 1fr;"></div>`;
         const draw = () => {
           const jg = document.getElementById("jg"); jg.innerHTML = "";
           state.forEach((t, i) => {
-            const b = document.createElement("button");
-            b.className = "tile-3d" + (sel === i ? " selected" : "");
+            const b = document.createElement("button"); b.className = "tile-3d" + (sel === i ? " selected" : "");
             b.style.background = t.bg; b.innerHTML = `<span class="t-num">${t.id + 1}</span>${t.icon}`;
-            b.onclick = () => {
-              if (stepSolved) return; sfx("tap");
-              if (sel === null) sel = i; else if (sel === i) sel = null; else { [state[sel], state[i]] = [state[i], state[sel]]; sel = null; }
-              draw(); if (state.every((x, idx) => x.id === idx)) markSolved();
-            };
+            b.onclick = () => { if (stepSolved) return; sfx("tap"); if (sel === null) sel = i; else if (sel === i) sel = null; else { [state[sel], state[i]] = [state[i], state[sel]]; sel = null; } draw(); if (state.every((x, idx) => x.id === idx)) markSolved(); };
             jg.appendChild(b);
           });
         };
         draw();
-        document.getElementById("hintBtn").onclick = () => {
-          if (stepSolved || hints <= 0) return;
-          hints--; state = [...tiles]; sel = null; draw(); markSolved();
-        };
+        document.getElementById("hintBtn").onclick = () => { if (stepSolved || hints <= 0) return; hints--; state = [...tiles]; sel = null; draw(); markSolved(); };
       }
       else if (lock.type === "clue") {
-        area.innerHTML = `
-          <div class="type-tag">Lock ${lIdx + 1} • Pictorial Clue</div>
-          <div class="prompt-title">${lock.title}</div>
-          <div class="phrase-banner" style="font-size:32px;">${lock.clue}</div>
-          <div class="options-grid" id="opts"></div>
-        `;
+        area.innerHTML = `<div class="type-tag">Lock ${lIdx + 1} • Pictorial Clue</div><div class="prompt-title">${lock.title}</div><div class="phrase-banner" style="font-size:32px;">${lock.clue}</div><div class="options-grid" id="opts"></div>`;
         lock.options.forEach(o => {
           const b = document.createElement("button"); b.className = "opt-btn"; b.textContent = o;
-          b.onclick = () => {
-            if (stepSolved) return;
-            if (o === lock.answer) { b.classList.add("correct"); markSolved(); }
-            else { b.classList.add("wrong"); sfx("err"); setFeedback("Look closely at the clues!", "err"); setTimeout(() => b.classList.remove("wrong"), 500); }
-          };
+          b.onclick = () => { if (stepSolved) return; if (o === lock.answer) { b.classList.add("correct"); markSolved(); } else { b.classList.add("wrong"); sfx("err"); setFeedback("Look closely at the clues!", "err"); setTimeout(() => b.classList.remove("wrong"), 500); } };
           document.getElementById("opts").appendChild(b);
         });
-        document.getElementById("hintBtn").onclick = () => {
-          if (stepSolved || hints <= 0) return;
-          hints--; updateLocksBar();
-          const btn = Array.from(document.querySelectorAll("#opts .opt-btn")).find(x => x.textContent === lock.answer);
-          if (btn) btn.click();
-        };
+        document.getElementById("hintBtn").onclick = () => { if (stepSolved || hints <= 0) return; hints--; updateLocksBar(); const btn = Array.from(document.querySelectorAll("#opts .opt-btn")).find(x => x.textContent === lock.answer); if (btn) btn.click(); };
       }
       else if (lock.type === "tapObject") {
-        area.innerHTML = `
-          <div class="type-tag">Lock ${lIdx + 1} • Inspect Room</div>
-          <div class="phrase-banner">${lock.phrase}</div>
-          <div class="photo-stage">
-            <img src="${room.img}" />
-            <div id="objSpot" class="hotspot" style="left:${lock.target.x}%;top:${lock.target.y}%;width:${lock.target.w}%;height:${lock.target.h}%;"></div>
-          </div>
-        `;
+        area.innerHTML = `<div class="type-tag">Lock ${lIdx + 1} • Inspect Room</div><div class="phrase-banner">${lock.phrase}</div><div class="photo-stage"><img src="${room.img}" /><div id="objSpot" class="hotspot" style="left:${lock.target.x}%;top:${lock.target.y}%;width:${lock.target.w}%;height:${lock.target.h}%;"></div></div>`;
         document.getElementById("objSpot").onclick = (e) => { if (stepSolved) return; e.target.classList.add("found"); markSolved(); };
-        document.getElementById("hintBtn").onclick = () => {
-          if (stepSolved || hints <= 0) return;
-          hints--; updateLocksBar();
-          document.getElementById("objSpot").classList.add("glow-hint");
-          setFeedback("Hint: Tap the glowing golden ring!", "ok");
-        };
+        document.getElementById("hintBtn").onclick = () => { if (stepSolved || hints <= 0) return; hints--; updateLocksBar(); document.getElementById("objSpot").classList.add("glow-hint"); setFeedback("Hint: Tap the glowing golden ring!", "ok"); };
       }
       else if (lock.type === "night") {
-        area.innerHTML = `
-          <div class="type-tag">Lock ${lIdx + 1} • Final Room Seal</div>
-          <div class="phrase-banner">${lock.phrase}</div>
-          <div class="photo-stage" id="nightStage" style="cursor:pointer;">
-            <img src="${room.img}" />
-            <div class="night-overlay" id="nightShade"></div>
-          </div>
-        `;
-        document.getElementById("nightStage").onclick = () => {
-          if (stepSolved) return;
-          document.getElementById("nightShade").classList.add("active");
-          markSolved();
-        };
-        document.getElementById("hintBtn").onclick = () => {
-          if (stepSolved || hints <= 0) return;
-          hints--; document.getElementById("nightStage").click();
-        };
+        area.innerHTML = `<div class="type-tag">Lock ${lIdx + 1} • Final Room Seal</div><div class="phrase-banner">${lock.phrase}</div><div class="photo-stage" id="nightStage" style="cursor:pointer;"><img src="${room.img}" /><div class="night-overlay" id="nightShade"></div></div>`;
+        document.getElementById("nightStage").onclick = () => { if (stepSolved) return; document.getElementById("nightShade").classList.add("active"); markSolved(); };
+        document.getElementById("hintBtn").onclick = () => { if (stepSolved || hints <= 0) return; hints--; document.getElementById("nightStage").click(); };
       }
     }
 
-    document.getElementById("replayAllBtn").onclick = () => {
-      solvedLocks = {}; hints = 1; openRoomGate(0);
-    };
+    document.getElementById("victoryHomeBtn").onclick = goHome;
+    document.getElementById("victoryBackBtn").onclick = () => openRoomGate(ROOMS.length - 1);
+    document.getElementById("replayAllBtn").onclick = () => { solvedLocks = {}; hints = 1; openRoomGate(0); };
 
-    // BOOT: Check if player already logged in before
+    // BOOT: Load Settings → Show Full Palace Splash for 2.5s → Show Home or Login
+    loadSettings();
+    applySettingsUI();
+
     const existingPlayer = loadPlayer();
     if (existingPlayer && existingPlayer.contact) {
       existingPlayer.visits = (existingPlayer.visits || 1) + 1;
+      existingPlayer.initials = existingPlayer.initials || getInitials(existingPlayer.name || "PL");
       savePlayer(existingPlayer);
       trackEvent("returning_player_visit");
-      enterGenderView();
+      enterHomeView();
     } else {
       showView("loginView");
     }
+
+    setTimeout(() => {
+      document.getElementById("splashOverlay").classList.add("fade-out");
+    }, 2500);
   </script>
 </body>
 </html>
