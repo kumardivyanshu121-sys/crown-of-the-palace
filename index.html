@@ -4,8 +4,18 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Crown of the Palace — Full Adventure Edition</title>
+
+  <!-- Google Analytics 4 (Replace G-XXXXXXXXXX with your real Measurement ID) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Fredoka:wght@500;600;700&family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
 
     :root {
       --text: #f8fafc;
@@ -13,8 +23,8 @@
       --gold-dark: #b45309;
       --emerald: #10b981;
       --coral: #f43f5e;
-      --sky: #0ea5e9;
-      --panel-bg: rgba(15, 23, 42, 0.78);
+      --sky: #7dd3fc;
+      --panel-bg: rgba(15, 23, 42, 0.72);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; user-select: none; }
@@ -39,7 +49,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(15, 23, 42, 0.35), rgba(15, 23, 42, 0.65));
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.25), rgba(15, 23, 42, 0.55));
       pointer-events: none;
     }
 
@@ -62,19 +72,19 @@
       gap: 9px;
       background: rgba(15, 23, 42, 0.72);
       backdrop-filter: blur(12px);
-      border: 1.5px solid rgba(251, 191, 36, 0.55);
+      border: 1.5px solid rgba(125, 211, 252, 0.6);
       border-radius: 99px;
       padding: 4px 14px 4px 5px;
       font-size: 13px;
       font-weight: 700;
-      color: #fef3c7;
+      color: #e0f2fe;
     }
     .player-chip img {
       width: 34px;
       height: 34px;
       border-radius: 50%;
       object-fit: cover;
-      border: 1.5px solid #fbbf24;
+      border: 1.5px solid #38bdf8;
     }
     .audio-fab {
       width: 44px;
@@ -108,12 +118,12 @@
       width: 100%;
       max-width: 860px;
       background: var(--panel-bg);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1.5px solid rgba(255, 255, 255, 0.22);
       border-radius: 26px;
-      padding: 24px;
-      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.55);
+      padding: 22px;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5);
     }
 
     h1, h2, .serif { font-family: 'Cinzel', serif; }
@@ -123,9 +133,9 @@
     .btn-3d {
       border: none;
       border-radius: 14px;
-      padding: 13px 24px;
+      padding: 12px 22px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 600;
       cursor: pointer;
       display: inline-flex;
@@ -140,6 +150,11 @@
       box-shadow: 0 5px 0 #b45309, 0 12px 24px rgba(245, 158, 11, 0.35);
     }
     .btn-3d.amber:active { transform: translateY(3px); box-shadow: 0 2px 0 #b45309; }
+    .btn-3d.sky {
+      background: linear-gradient(135deg, #bae6fd, #38bdf8);
+      color: #082f49;
+      box-shadow: 0 5px 0 #0284c7, 0 10px 20px rgba(56, 189, 248, 0.3);
+    }
     .btn-3d.emerald {
       background: linear-gradient(135deg, #34d399, #10b981);
       color: #064e3b;
@@ -149,48 +164,98 @@
       background: rgba(255, 255, 255, 0.14);
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.25);
-      padding: 9px 16px;
-      font-size: 13.5px;
+      padding: 8px 14px;
+      font-size: 13px;
     }
     .btn-3d:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    /* STEP 1: GENDER SELECTION */
-    .gender-wrap { max-width: 680px; text-align: center; }
-    .gender-title { font-size: clamp(26px, 5vw, 38px); color: #fef08a; margin-bottom: 6px; text-shadow: 0 4px 16px rgba(0,0,0,0.6); }
-    .gender-sub { font-size: 14px; color: #e2e8f0; margin-bottom: 20px; }
+    /* STEP 0: LOGIN + STEP 1: COMPACT GENDER SELECTION */
+    .gender-wrap {
+      max-width: 440px;
+      text-align: center;
+      background: rgba(15, 23, 42, 0.56);
+      padding: 18px 18px 20px;
+    }
+    .gender-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(24px, 6vw, 34px);
+      letter-spacing: 0.5px;
+      background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 50%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 3px 12px rgba(56, 189, 248, 0.45));
+      margin-bottom: 4px;
+    }
+    .gender-sub { font-size: 13px; color: #e0f2fe; margin-bottom: 14px; }
+
+    .login-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+    .login-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(125, 211, 252, 0.55);
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      font-size: 14.5px;
+      font-family: inherit;
+      outline: none;
+      user-select: text;
+    }
+    .login-input:focus { border-color: #38bdf8; box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.25); }
+    .login-err { font-size: 12.5px; color: #fda4af; min-height: 16px; text-align: center; }
+
+    .player-logged-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: #bae6fd;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(125, 211, 252, 0.4);
+      border-radius: 99px;
+      padding: 4px 12px;
+      margin-bottom: 12px;
+    }
+
     .gender-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-bottom: 22px;
+      gap: 12px;
+      max-width: 280px;
+      margin: 0 auto 16px;
     }
     .char-card {
       background: rgba(255, 255, 255, 0.08);
-      border: 3px solid rgba(255, 255, 255, 0.25);
-      border-radius: 22px;
+      border: 2.5px solid rgba(255, 255, 255, 0.28);
+      border-radius: 18px;
       overflow: hidden;
       cursor: pointer;
       transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .char-card:hover { transform: translateY(-4px); }
+    .char-card:hover { transform: translateY(-3px); }
     .char-card.selected {
-      border-color: #fde047;
-      box-shadow: 0 0 0 4px rgba(253, 224, 71, 0.3), 0 18px 34px rgba(0, 0, 0, 0.5);
-      background: rgba(251, 191, 36, 0.16);
+      border-color: #7dd3fc;
+      box-shadow: 0 0 0 3px rgba(125, 211, 252, 0.35), 0 12px 24px rgba(0, 0, 0, 0.45);
+      background: rgba(56, 189, 248, 0.2);
     }
     .char-card img {
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
-      object-position: center 22%;
+      object-position: center 20%;
       display: block;
     }
     .char-label {
-      padding: 12px;
+      padding: 7px 6px;
       font-family: 'Fredoka', sans-serif;
-      font-size: 18px;
+      font-size: 14px;
       color: #fff;
-      letter-spacing: 0.4px;
     }
 
     /* STEP 3: STORY VIEW */
@@ -426,7 +491,9 @@
     .game-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
 
     @media (max-width: 600px) {
-      .gender-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+      .stage { padding: 60px 12px 18px; }
+      .gender-wrap { max-width: 340px; padding: 16px 14px; }
+      .gender-grid { max-width: 230px; gap: 10px; margin-bottom: 14px; }
       .diff-wrap { grid-template-columns: 1fr; }
       .options-grid { grid-template-columns: 1fr; }
       .glass-card { padding: 16px; }
@@ -446,10 +513,25 @@
   </div>
 
   <main class="stage">
-    <!-- STEP 1 & 2: GENDER SELECTION + START BUTTON -->
-    <section id="genderView" class="glass-card gender-wrap">
+    <!-- STEP 0: FIRST-TIME LOGIN (MANDATORY EMAIL OR MOBILE) -->
+    <section id="loginView" class="glass-card gender-wrap hidden">
       <h1 class="gender-title">Crown of the Palace</h1>
-      <p class="gender-sub">Choose your explorer to stand before the gates of Suncrest Palace.</p>
+      <p class="gender-sub">Sign in with your Email ID or Mobile Number to begin your adventure.</p>
+      <div class="login-box">
+        <input id="loginInput" class="login-input" type="text" placeholder="Enter Email ID or 10-digit Mobile No." autocomplete="email" />
+        <div id="loginErr" class="login-err"></div>
+        <button id="loginSubmitBtn" class="btn-3d sky" style="width:100%;">Continue to Palace →</button>
+      </div>
+    </section>
+
+    <!-- STEP 1 & 2: COMPACT GENDER SELECTION + START BUTTON -->
+    <section id="genderView" class="glass-card gender-wrap hidden">
+      <h1 class="gender-title">Crown of the Palace</h1>
+      <div id="loggedBadge" class="player-logged-badge">
+        <span id="loggedContact">Explorer</span>
+        <button id="switchUserBtn" style="background:none;border:none;color:#7dd3fc;font-size:11px;font-weight:700;cursor:pointer;text-decoration:underline;">Change</button>
+      </div>
+      <p class="gender-sub">Pick your explorer to enter Suncrest Palace.</p>
       <div class="gender-grid">
         <div class="char-card" id="pickMale">
           <img src="male character closeup image.png" alt="Boy Explorer" />
@@ -463,7 +545,7 @@
       <button id="startBtn" class="btn-3d amber" disabled>Select Boy or Girl to Start →</button>
     </section>
 
-    <!-- STEP 3: PALACE & STORY INTRO WITH RIVER, BIRDS & WIND BGM -->
+    <!-- STEP 3: PALACE & STORY INTRO -->
     <section id="storyView" class="glass-card hidden">
       <div class="story-banner">
         <img id="storyImg" src="Male character front of the palace gate.png" alt="Explorer at the Palace Gate" />
@@ -523,6 +605,54 @@
   </main>
 
   <script>
+    // =====================================================================
+    // ANALYTICS & PLAYER LOGIN STORAGE
+    // =====================================================================
+    const PLAYER_KEY = "cotp_player_profile_v1";
+    let sessionStartMs = Date.now();
+    let playerProfile = null;
+
+    function hashPlayerId(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) h = ((h << 5) + h) + str.charCodeAt(i);
+      return "p_" + (h >>> 0).toString(16);
+    }
+
+    function trackEvent(eventName, params = {}) {
+      if (typeof gtag === "function") {
+        gtag("event", eventName, {
+          player_id: playerProfile ? playerProfile.idHash : "anon",
+          visit_count: playerProfile ? playerProfile.visits : 0,
+          ...params
+        });
+      }
+    }
+
+    function loadPlayer() {
+      try {
+        const raw = localStorage.getItem(PLAYER_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) { return null; }
+    }
+
+    function savePlayer(p) {
+      playerProfile = p;
+      try { localStorage.setItem(PLAYER_KEY, JSON.stringify(p)); } catch (e) {}
+    }
+
+    function maskContact(val) {
+      if (val.includes("@")) {
+        const [u, d] = val.split("@");
+        return u.slice(0, 2) + "***@" + d;
+      }
+      return val.slice(0, 2) + "******" + val.slice(-2);
+    }
+
+    window.addEventListener("beforeunload", () => {
+      const playedSec = Math.round((Date.now() - sessionStartMs) / 1000);
+      trackEvent("session_end", { play_seconds: playedSec, last_room: roomIdx + 1 });
+    });
+
     // =====================================================================
     // ASSETS & 5-ROOM SEQUENCE
     // =====================================================================
@@ -763,7 +893,7 @@
     ];
 
     // =====================================================================
-    // CONTINUOUS NATURE AUDIO ENGINE: RIVER + WIND + BIRDS
+    // CONTINUOUS NATURE AUDIO ENGINE + HEAVY DOOR OPEN SOUND
     // =====================================================================
     let audioCtx = null, masterGain = null, muted = false;
     let natureStarted = false, birdTimer = null;
@@ -778,12 +908,64 @@
       if (audioCtx.state === "suspended") audioCtx.resume();
     }
 
+    function playDoorOpenSound() {
+      initAudio();
+      if (muted || !audioCtx) return;
+      const now = audioCtx.currentTime;
+
+      // 1. Metallic lock latch click
+      const clickOsc = audioCtx.createOscillator();
+      const clickGain = audioCtx.createGain();
+      clickOsc.type = "triangle";
+      clickOsc.frequency.setValueAtTime(320, now);
+      clickOsc.frequency.exponentialRampToValueAtTime(95, now + 0.09);
+      clickGain.gain.setValueAtTime(0.32, now);
+      clickGain.gain.exponentialRampToValueAtTime(0.001, now + 0.11);
+      clickOsc.connect(clickGain);
+      clickGain.connect(masterGain);
+      clickOsc.start(now);
+      clickOsc.stop(now + 0.12);
+
+      // 2. Heavy wooden/stone door creak (slow pitch sweep)
+      const creakOsc = audioCtx.createOscillator();
+      const creakFilter = audioCtx.createBiquadFilter();
+      const creakGain = audioCtx.createGain();
+      creakOsc.type = "sawtooth";
+      creakOsc.frequency.setValueAtTime(115, now + 0.14);
+      creakOsc.frequency.linearRampToValueAtTime(72, now + 0.78);
+      creakOsc.frequency.linearRampToValueAtTime(96, now + 1.25);
+      creakFilter.type = "bandpass";
+      creakFilter.frequency.setValueAtTime(280, now + 0.14);
+      creakFilter.Q.value = 3.2;
+      creakGain.gain.setValueAtTime(0.001, now + 0.14);
+      creakGain.gain.linearRampToValueAtTime(0.18, now + 0.35);
+      creakGain.gain.linearRampToValueAtTime(0.12, now + 0.95);
+      creakGain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+      creakOsc.connect(creakFilter);
+      creakFilter.connect(creakGain);
+      creakGain.connect(masterGain);
+      creakOsc.start(now + 0.14);
+      creakOsc.stop(now + 1.5);
+
+      // 3. Soft low thud as the heavy door rests open
+      const thud = audioCtx.createOscillator();
+      const thudG = audioCtx.createGain();
+      thud.type = "sine";
+      thud.frequency.setValueAtTime(88, now + 1.32);
+      thud.frequency.exponentialRampToValueAtTime(34, now + 1.62);
+      thudG.gain.setValueAtTime(0.28, now + 1.32);
+      thudG.gain.exponentialRampToValueAtTime(0.001, now + 1.65);
+      thud.connect(thudG);
+      thudG.connect(masterGain);
+      thud.start(now + 1.32);
+      thud.stop(now + 1.68);
+    }
+
     function startContinuousNature() {
       initAudio();
       if (natureStarted) return;
       natureStarted = true;
 
-      // 1. Soft Flowing River Sound (warm band-passed noise)
       const len = audioCtx.sampleRate * 3;
       const riverBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
       const rData = riverBuf.getChannelData(0);
@@ -802,7 +984,6 @@
       riverGain.connect(masterGain);
       riverSrc.start();
 
-      // 2. Gentle Mountain Wind (slow modulated low-pass noise)
       const windBuf = audioCtx.createBuffer(1, len, audioCtx.sampleRate);
       const wData = windBuf.getChannelData(0);
       for (let i = 0; i < len; i++) wData[i] = (Math.random() * 2 - 1) * 0.2;
@@ -826,7 +1007,6 @@
       windGain.connect(masterGain);
       windSrc.start();
 
-      // 3. Birds Flying & Chirping Gently
       const chirp = () => {
         if (!audioCtx || muted) return;
         const now = audioCtx.currentTime;
@@ -885,14 +1065,14 @@
     let roomIdx = 0;
     let lockIdx = 0;
     let hints = 1;
-    let solvedLocks = {}; // { roomIdx: [lockIdx...] }
+    let solvedLocks = {};
     let stepSolved = false;
     let mistakes = 0;
 
     const bgLayer = document.getElementById("bgLayer");
     function setBg(url) { bgLayer.style.backgroundImage = `url('${url}')`; }
     function showView(id) {
-      ["genderView", "storyView", "gateView", "puzzleView", "victoryView"].forEach((v) => {
+      ["loginView", "genderView", "storyView", "gateView", "puzzleView", "victoryView"].forEach((v) => {
         document.getElementById(v).classList.toggle("hidden", v !== id);
       });
     }
@@ -903,6 +1083,48 @@
       document.getElementById("chipAvatar").src = gender === "male" ? ASSETS.maleClose : ASSETS.femaleClose;
       document.getElementById("chipText").textContent = `Room ${roomIdx + 1}/5 • 💡 ${hints}`;
     }
+
+    // STEP 0: LOGIN LOGIC
+    function enterGenderView() {
+      document.getElementById("loggedContact").textContent = maskContact(playerProfile.contact);
+      showView("genderView");
+    }
+
+    document.getElementById("loginSubmitBtn").onclick = () => {
+      const raw = document.getElementById("loginInput").value.trim();
+      const errEl = document.getElementById("loginErr");
+      const isEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(raw);
+      const digits = raw.replace(/\D/g, "");
+      const isMobile = digits.length >= 10 && digits.length <= 13;
+
+      if (!isEmail && !isMobile) {
+        errEl.textContent = "Please enter a valid Email ID or 10-digit Mobile Number.";
+        sfx("err");
+        return;
+      }
+
+      errEl.textContent = "";
+      const key = isEmail ? raw.toLowerCase() : digits;
+      const existing = loadPlayer();
+      const visits = (existing && existing.idHash === hashPlayerId(key)) ? (existing.visits || 1) + 1 : 1;
+
+      savePlayer({
+        contact: key,
+        idHash: hashPlayerId(key),
+        loginType: isEmail ? "email" : "mobile",
+        visits,
+        firstJoined: existing ? existing.firstJoined : new Date().toISOString()
+      });
+
+      trackEvent("player_login", { method: isEmail ? "email" : "mobile" });
+      sfx("win");
+      enterGenderView();
+    };
+
+    document.getElementById("switchUserBtn").onclick = () => {
+      document.getElementById("loginInput").value = "";
+      showView("loginView");
+    };
 
     // STEP 1 & 2: GENDER SELECT + START
     const pickMale = document.getElementById("pickMale");
@@ -926,6 +1148,7 @@
       if (!gender) return;
       startContinuousNature();
       sfx("win");
+      trackEvent("game_start", { character: gender });
       document.getElementById("storyImg").src = gender === "male" ? ASSETS.maleGate : ASSETS.femaleGate;
       storyIdx = 0;
       renderStory();
@@ -955,6 +1178,7 @@
       const room = ROOMS[rIdx];
       setBg(room.img);
       updateChip();
+      trackEvent("room_entered", { room_id: room.id, room_name: room.name });
 
       document.getElementById("gateImg").src = room.img;
       document.getElementById("gateCaption").textContent = `Room ${room.id} • ${room.name}`;
@@ -962,7 +1186,7 @@
       portal.style.left = room.portal.left + "%";
       portal.style.top = room.portal.top + "%";
       portal.onclick = () => {
-        sfx("win");
+        playDoorOpenSound();
         openLock(rIdx, 0);
       };
       showView("gateView");
@@ -970,7 +1194,7 @@
 
     document.getElementById("backGateBtn").onclick = () => { sfx("tap"); openRoomGate(roomIdx); };
 
-    // STEP 6: PLAYABLE 6 LOCKS PER ROOM (SAME BACKGROUND ALWAYS)
+    // STEP 6: PLAYABLE 6 LOCKS PER ROOM
     function updateLocksBar() {
       const done = solvedLocks[roomIdx] || [];
       document.getElementById("locksStrip").innerHTML = [0,1,2,3,4,5].map((i) =>
@@ -996,9 +1220,15 @@
       let msg = "🔓 Lock Opened!";
       if (lockIdx === 5) {
         hints += 1;
-        msg = `🏆 Room ${roomIdx + 1} Cleared! +1 Hint rewarded!`;
+        msg = `🏆 Room ${roomIdx + 1} Cleared! Door is opening... +1 Hint!`;
+        playDoorOpenSound();
+        trackEvent("room_cleared", {
+          room_id: roomIdx + 1,
+          play_seconds: Math.round((Date.now() - sessionStartMs) / 1000)
+        });
+      } else {
+        sfx("win");
       }
-      sfx("win");
       setFeedback(msg, "ok");
       updateLocksBar();
 
@@ -1015,6 +1245,9 @@
         nxt.onclick = () => {
           setBg(ASSETS.palace);
           sfx("win");
+          trackEvent("game_completed", {
+            total_play_seconds: Math.round((Date.now() - sessionStartMs) / 1000)
+          });
           showView("victoryView");
         };
       }
@@ -1200,6 +1433,17 @@
     document.getElementById("replayAllBtn").onclick = () => {
       solvedLocks = {}; hints = 1; openRoomGate(0);
     };
+
+    // BOOT: Check if player already logged in before
+    const existingPlayer = loadPlayer();
+    if (existingPlayer && existingPlayer.contact) {
+      existingPlayer.visits = (existingPlayer.visits || 1) + 1;
+      savePlayer(existingPlayer);
+      trackEvent("returning_player_visit");
+      enterGenderView();
+    } else {
+      showView("loginView");
+    }
   </script>
 </body>
 </html>
